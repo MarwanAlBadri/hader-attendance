@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>حاضر — تسجيل الحضور بالوجه</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>حاضر</h1>
+    <nav>
+      <button data-tab="attend" class="active">الحضور</button>
+      <button data-tab="people">الأشخاص</button>
+      <button data-tab="classes">المجموعات والمحاضرات</button>
+      <button data-tab="sheet">الكشف</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="attend" class="tab active">
+      <div class="toolbar">
+        <label>المحاضرة <select id="attendLecture"></select></label>
+        <button id="cameraBtn" class="primary">تشغيل الكاميرا</button>
+      </div>
+      <div class="stage">
+        <video id="video" playsinline muted></video>
+        <div class="hold"><span id="holdBar"></span></div>
+      </div>
+      <p id="status" role="status">اختر المحاضرة ثم شغّل الكاميرا.</p>
+
+      <form id="registerForm" class="card" hidden>
+        <h2>شخص غير مسجل</h2>
+        <label>الاسم <input id="newName" required maxlength="60" autocomplete="off"></label>
+        <label>المجموعة <select id="newGroup" required></select></label>
+        <div class="row">
+          <button class="primary">تسجيل</button>
+          <button type="button" id="cancelRegister">إلغاء</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="people" class="tab">
+      <h2>الأشخاص المسجلون</h2>
+      <ul id="peopleList" class="list"></ul>
+    </section>
+
+    <section id="classes" class="tab">
+      <form id="groupForm" class="card">
+        <h2>مجموعة جديدة</h2>
+        <label>اسم المجموعة <input id="groupName" required maxlength="40" autocomplete="off"></label>
+        <button class="primary">إضافة المجموعة</button>
+      </form>
+      <ul id="groupList" class="list"></ul>
+
+      <form id="lectureForm" class="card">
+        <h2>محاضرة جديدة</h2>
+        <label>عنوان المحاضرة <input id="lectureTitle" required maxlength="60" autocomplete="off"></label>
+        <label>المجموعة <select id="lectureGroup" required></select></label>
+        <label>التاريخ <input id="lectureDate" type="date" required></label>
+        <button class="primary">إضافة المحاضرة</button>
+      </form>
+      <ul id="lectureList" class="list"></ul>
+    </section>
+
+    <section id="sheet" class="tab">
+      <div class="toolbar">
+        <label>المحاضرة <select id="sheetLecture"></select></label>
+        <button id="exportBtn" class="primary">تنزيل CSV</button>
+      </div>
+      <p id="sheetSummary"></p>
+      <table>
+        <thead><tr><th>الاسم</th><th>الحالة</th><th>الوقت</th></tr></thead>
+        <tbody id="sheetBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>بصمات الوجوه والسجلات تُحفظ في هذا المتصفح فقط ولا تُرسل إلى أي خادم.</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
