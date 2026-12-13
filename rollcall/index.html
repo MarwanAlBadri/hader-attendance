@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RollCall — Face Check-in</title>
+  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <aside class="rail">
+    <div class="brand">Roll<br>Call<span>.</span></div>
+    <nav>
+      <a href="#scan"><b>01</b> Scan</a>
+      <a href="#directory"><b>02</b> Directory</a>
+      <a href="#schedule"><b>03</b> Schedule</a>
+      <a href="#reports"><b>04</b> Reports</a>
+    </nav>
+    <p class="privacy">Face data stays in this browser.</p>
+  </aside>
+
+  <main>
+    <section id="scan" class="view">
+      <header class="view-head">
+        <h1>Scan station</h1>
+        <label class="field">Active session <select id="liveSession"></select></label>
+      </header>
+      <div class="station">
+        <div class="camera block">
+          <div class="feed">
+            <video id="video" playsinline muted></video>
+            <output id="countdown"></output>
+          </div>
+          <div class="meter"><i></i><i></i><i></i><i></i></div>
+          <p id="message" role="status">Pick a session, then start the camera.</p>
+          <button id="power" class="btn solid">Start camera</button>
+        </div>
+        <div class="board block">
+          <h2>Live roster <span id="tally">0/0</span></h2>
+          <ul id="liveRoster" class="rows"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="directory" class="view">
+      <header class="view-head"><h1>Directory</h1></header>
+      <form id="classForm" class="inline block">
+        <label class="field">New class <input id="className" required maxlength="40" autocomplete="off"></label>
+        <button class="btn solid">Add class</button>
+      </form>
+      <div id="classCards" class="cards"></div>
+    </section>
+
+    <section id="schedule" class="view">
+      <header class="view-head"><h1>Schedule</h1></header>
+      <form id="sessionForm" class="inline block">
+        <label class="field">Session title <input id="sessionTitle" required maxlength="60" autocomplete="off"></label>
+        <label class="field">Class <select id="sessionClass" required></select></label>
+        <label class="field">Date <input id="sessionDate" type="date" required></label>
+        <button class="btn solid">Add session</button>
+      </form>
+      <ul id="sessionList" class="rows block"></ul>
+    </section>
+
+    <section id="reports" class="view">
+      <header class="view-head">
+        <h1>Reports</h1>
+        <label class="field">Session <select id="reportSession"></select></label>
+      </header>
+      <div class="stats">
+        <div class="block"><strong id="statPresent">0</strong>Present</div>
+        <div class="block"><strong id="statAbsent">0</strong>Absent</div>
+        <div class="block"><strong id="statRate">0%</strong>Turnout</div>
+      </div>
+      <div class="block">
+        <table>
+          <thead><tr><th>Name</th><th>Status</th><th>Time</th></tr></thead>
+          <tbody id="reportBody"></tbody>
+        </table>
+      </div>
+      <button id="download" class="btn solid">Download CSV</button>
+    </section>
+  </main>
+
+  <dialog id="enroll" class="block">
+    <form id="enrollForm">
+      <h2>New face detected</h2>
+      <p>Add this person to the directory.</p>
+      <label class="field">Full name <input id="enrollName" required maxlength="60" autocomplete="off"></label>
+      <label class="field">Class <select id="enrollClass" required></select></label>
+      <div class="actions">
+        <button class="btn solid">Enroll</button>
+        <button type="button" id="skip" class="btn">Skip</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
